@@ -18,7 +18,6 @@
 | [checks.sql](checks.sql) | Четыре SQL-запроса для поиска дублей и проверки истории |
 | [sqlite-checks.py](sqlite-checks.py) | Запуск и проверка SQL-запросов в SQLite в памяти |
 | [petstore-response.jpg](petstore-response.jpg), [sqlite-result.jpg](sqlite-result.jpg) | Снимки примеров из практикума |
-| [README.txt](README.txt) | Исходная инструкция из комплекта приложений |
 
 ## Быстрый старт
 
