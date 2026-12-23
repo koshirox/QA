@@ -1,0 +1,209 @@
+{
+  "info": {
+    "name": "Petstore: проверка фильтра статусов",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "available",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/pet/findByStatus?status=available",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet",
+            "findByStatus"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "available"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "function check(rows, expected) {",
+              "  if (![\"available\", \"pending\", \"sold\"].includes(expected))",
+              "    return \"Ошибка настройки: недопустимый status\";",
+              "  if (!Array.isArray(rows)) return \"Формат\";",
+              "  if (!rows.length) return \"Нет данных\";",
+              "  for (const pet of rows) {",
+              "    if (pet?.status !== expected)",
+              "      return \"Ошибка id=\" + pet?.id + \": \" + pet?.status + \" вместо \" + expected;",
+              "  }",
+              "  return \"OK\";",
+              "}",
+              "const active = pm.request.url.query.all().filter(p => !p.disabled && p.key === \"status\");",
+              "const expected = active.length === 1 ? pm.variables.replaceIn(active[0].value || \"\") : undefined;",
+              "const valid = [\"available\", \"pending\", \"sold\"].includes(expected);",
+              "pm.test(\"Настройка: один допустимый status\", () => {",
+              "  pm.expect(valid, \"Ошибка настройки: недопустимый status\").to.equal(true);",
+              "});",
+              "if (valid) {",
+              "  pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "  if (pm.response.code === 200) {",
+              "    let rows;",
+              "    try { rows = pm.response.json(); } catch { rows = undefined; }",
+              "    pm.test(\"Формат: корректный JSON-массив\", () => {",
+              "      pm.expect(Array.isArray(rows)).to.equal(true);",
+              "    });",
+              "    if (Array.isArray(rows)) {",
+              "      const result = check(rows, expected);",
+              "      if (result === \"Нет данных\") {",
+              "        pm.test.skip(\"Фильтр: пустой массив — нет данных\", () => {});",
+              "      } else {",
+              "        pm.test(\"Фильтр: \" + result, () => pm.expect(result).to.equal(\"OK\"));",
+              "      }",
+              "    }",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "sold",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/pet/findByStatus?status=sold",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet",
+            "findByStatus"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "sold"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "function check(rows, expected) {",
+              "  if (![\"available\", \"pending\", \"sold\"].includes(expected))",
+              "    return \"Ошибка настройки: недопустимый status\";",
+              "  if (!Array.isArray(rows)) return \"Формат\";",
+              "  if (!rows.length) return \"Нет данных\";",
+              "  for (const pet of rows) {",
+              "    if (pet?.status !== expected)",
+              "      return \"Ошибка id=\" + pet?.id + \": \" + pet?.status + \" вместо \" + expected;",
+              "  }",
+              "  return \"OK\";",
+              "}",
+              "const active = pm.request.url.query.all().filter(p => !p.disabled && p.key === \"status\");",
+              "const expected = active.length === 1 ? pm.variables.replaceIn(active[0].value || \"\") : undefined;",
+              "const valid = [\"available\", \"pending\", \"sold\"].includes(expected);",
+              "pm.test(\"Настройка: один допустимый status\", () => {",
+              "  pm.expect(valid, \"Ошибка настройки: недопустимый status\").to.equal(true);",
+              "});",
+              "if (valid) {",
+              "  pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "  if (pm.response.code === 200) {",
+              "    let rows;",
+              "    try { rows = pm.response.json(); } catch { rows = undefined; }",
+              "    pm.test(\"Формат: корректный JSON-массив\", () => {",
+              "      pm.expect(Array.isArray(rows)).to.equal(true);",
+              "    });",
+              "    if (Array.isArray(rows)) {",
+              "      const result = check(rows, expected);",
+              "      if (result === \"Нет данных\") {",
+              "        pm.test.skip(\"Фильтр: пустой массив — нет данных\", () => {});",
+              "      } else {",
+              "        pm.test(\"Фильтр: \" + result, () => pm.expect(result).to.equal(\"OK\"));",
+              "      }",
+              "    }",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "banana (негативный)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/pet/findByStatus?status=banana",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "pet",
+            "findByStatus"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "banana"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const active = pm.request.url.query.all().filter(p => !p.disabled && p.key === \"status\");",
+              "const value = active.length === 1 ? pm.variables.replaceIn(active[0].value || \"\") : undefined;",
+              "const valid = value === \"banana\";",
+              "pm.test(\"Настройка: один status=banana\", () => pm.expect(valid).to.equal(true));",
+              "if (valid) pm.test(\"Неизвестный status: HTTP 400 по документации\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
